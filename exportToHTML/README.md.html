@@ -1,0 +1,80 @@
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #c77dbb; font-style: italic;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+README.md</font>
+</center></td></tr></table>
+<pre><span class="s0"># </span><span class="s2">Vecpy Documentation</span>
+<span class="s2">``Vecpy`` is a Python library for creating, manipulating, and using 2D </span>
+<span class="s2">and 3D vectors.</span>
+
+<span class="s0"># </span><span class="s2">Tutorial</span>
+<span class="s2">In this tutorial we will cover how to create 3-Dimensional vectors</span>
+<span class="s2">and use them to solve a typical Linear Algebra I style question.  </span>
+<span class="s2">Let's answer the following question</span><span class="s1">:</span>
+
+<span class="s0">&gt;</span><span class="s2">Show that </span><span class="s1">$</span><span class="s2">S = \{</span><span class="s1">(</span><span class="s2">3, 1, 2</span><span class="s1">)</span><span class="s2">, </span><span class="s1">(</span><span class="s2">2, 3, 0</span><span class="s1">)</span><span class="s2">, </span><span class="s1">(</span><span class="s2">1, 0, 1</span><span class="s1">) </span><span class="s2">\}</span><span class="s1">$ </span><span class="s2">is a</span>
+<span class="s2">basis for </span><span class="s1">$</span><span class="s2">\mathbb{R}^3</span><span class="s1">$</span><span class="s2">, and find the coordinate vector</span>
+<span class="s2">of </span><span class="s1">$(</span><span class="s2">8, -5, 10</span><span class="s1">)</span><span class="s2">, </span><span class="s1">(</span><span class="s2">2,8,10</span><span class="s1">)</span><span class="s2">,</span><span class="s1">$ </span><span class="s2">and </span><span class="s1">$(</span><span class="s2">1, 0, 1</span><span class="s1">)$ </span><span class="s2">in the basis of </span><span class="s1">$</span><span class="s2">S</span><span class="s1">$</span><span class="s2">.</span>
+
+<span class="s2">First we should create the 3 vectors which form the basis</span>
+
+<span class="s0">```</span><span class="s3">python</span>
+<span class="s4">import vecpy as vp</span>
+
+<span class="s4">vec1 = vp.Vec3d(3, 1, 2)</span>
+<span class="s4">vec2 = vp.Vec3d(2, 3, 0)</span>
+<span class="s4">vec3 = vp.Vec3d(1, 0, 1)</span>
+
+<span class="s4">print(vec1)</span>
+<span class="s4">print(vec2)</span>
+<span class="s4">print(vec3)</span>
+<span class="s0">````</span>
+<span class="s2">Output</span><span class="s1">:</span>
+<span class="s0">```</span>
+<span class="s4">Vec3d(3, 1, 2)</span>
+<span class="s4">Vec3d(2, 3, 0)</span>
+<span class="s4">Vec3d(1, 0, 1)</span>
+<span class="s0">```</span>
+<span class="s2">Now that we have our vectors, we can create a basis of 3-D vectors using</span>
+<span class="s2">`vp.Basis3</span><span class="s1">()</span><span class="s2">` which takes three 3-D vectors as inputs.  </span>
+<span class="s2">Checking if our basis </span><span class="s1">$</span><span class="s2">S</span><span class="s1">$ </span><span class="s2">is indeed a basis, we simply use the `isbasis</span><span class="s1">()</span><span class="s2">`</span>
+<span class="s2">instance method.</span>
+<span class="s0">```</span><span class="s3">python</span>
+<span class="s4">basis = vp.Basis3(vec1, vec2, vec3)</span>
+<span class="s4">print(basis.isbasis())</span>
+<span class="s0">```</span>
+<span class="s2">Output</span><span class="s1">:</span>
+<span class="s0">```</span>
+<span class="s4">True</span>
+<span class="s0">```</span>
+<span class="s2">That answers the first part of the question. To find the coordinate vectors</span>
+<span class="s2">of </span><span class="s1">$(</span><span class="s2">8, -5, 10</span><span class="s1">)</span><span class="s2">, </span><span class="s1">(</span><span class="s2">2,8,10</span><span class="s1">)</span><span class="s2">,</span><span class="s1">$ </span><span class="s2">and </span><span class="s1">$(</span><span class="s2">1, 0, 1</span><span class="s1">)$</span><span class="s2">, we simply use the `coordinate_vector_in_base</span><span class="s1">()</span><span class="s2">` method on each of our vectors.</span>
+<span class="s0">```</span><span class="s3">python</span>
+<span class="s4">print(vp.Vec3d(8, -5, 10).coordinate_vector_in_base(S))</span>
+<span class="s4">print(vp.Vec3d(2, 8, 10).coordinate_vector_in_base(S))</span>
+<span class="s4">print(vp.Vec3d(1, 0, 1).coordinate_vector_in_base(S))</span>
+<span class="s0">```</span>
+<span class="s2">Output</span><span class="s1">:</span>
+<span class="s0">```</span>
+<span class="s4">Vec3d(4.0, -3.0, 2.0)</span>
+<span class="s4">Vec3d(-40.0, 16.0, 90.0)</span>
+<span class="s4">Vec3d(0.0, 0.0, 1.0)</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">How-to Guides</span>
+<span class="s2">dfgh</span></pre>
+</body>
+</html>
