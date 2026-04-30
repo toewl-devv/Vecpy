@@ -1,4 +1,4 @@
-from vecpy import *
+from src.vecpy import *
 
 # Vec3d TESTS:
 # ------------

@@ -6,6 +6,12 @@ vectors.
 
 > `Vecpy` requires both `numpy` and `matplotlib` to be installed. 
 
+## Installation
+To install ``Vecpy`` use:
+```
+pip install vecpy-cfm
+```
+
 # Tutorial
 In this tutorial we will cover how to create 3-Dimensional vectors
 and use them to solve a typical Linear Algebra I style question.
@@ -18,7 +24,8 @@ of $(8, -5, 10), (2,8,10),$ and $(1, 0, 1)$ in the basis of $S$.
 First we should create the 3 vectors which form the basis
 
 ```python
-import vecpy as vp
+
+from src import vecpy as vp
 
 vec1 = vp.Vec3d(3, 1, 2)
 vec2 = vp.Vec3d(2, 3, 0)
@@ -65,8 +72,11 @@ Vec3d(0.0, 0.0, 1.0)
 ## How to create a 3-Dimensional Vector
 3D Vectors in Vecpy are stored as ``Vec3d`` objects which can be created
 using the following initializer:
+
 ```python
-import vecpy as vp
+
+from src import vecpy as vp
+
 first_3d_vector = vp.Vec3d(1, 2, 3)
 second_3d_vector = vp.Vec3d(2, 3, 1)
 ```
@@ -74,8 +84,11 @@ second_3d_vector = vp.Vec3d(2, 3, 1)
 ## How to create a 2-Dimensional Vector
 2D Vectors in Vecpy are stored as ``Vec2d`` objects which can be created
 using the following initializer:
+
 ```python
-import vecpy as vp
+
+from src import vecpy as vp
+
 first_2d_vector = vp.Vec2d(0, 1)
 second_2d_vector = vp.Vec2d(10, 8.5)
 ```
@@ -84,8 +97,11 @@ second_2d_vector = vp.Vec2d(10, 8.5)
 Bases for $\mathbb{R}^3$ in Vecpy are stored as ``Basis3`` objects
 which hold three 3-D vectors (`Vec3d` objects) within them. 
 A `Basis3` object is created using the following initializer:
+
 ```python
-import vecpy as vp
+
+from src import vecpy as vp
+
 vec1 = vp.Vec3d(3, 1, 2)
 vec2 = vp.Vec3d(2, 3, 0)
 vec3 = vp.Vec3d(1, 0, 1)
@@ -101,8 +117,11 @@ Output:
 Bases for $\mathbb{R}^2$ in Vecpy are stored as ``Basis2`` objects which hold
 two 2-D vectors (`Vec2d` objects) within them ``Basis2``object is created using
 the following initializer:
+
 ```python
-import vecpy as vp
+
+from src import vecpy as vp
+
 vec1 = vp.Vec2d(2, 1)
 vec2 = vp.Vec2d(9, 2)
 my_2d_basis = vp.Basis2(vec1, vec2)
@@ -118,9 +137,12 @@ Sometimes, due to floating point errors, two vectors which *should*
 be equal may not be shown as such by a Boolean. By default, `Vecpy`
 checks if two vectors are equal up to the 7th decimal place. To change this
 error margin, use the ``sete_equality_error`` command.
+
 ```python
-import vecpy as vp
-vp.set_equality_error(4) #changes the error margin
+
+from src import vecpy as vp
+
+vp.set_equality_error(4)  # changes the error margin
 # from 7 decimal places to 4
 ```
 >Note, this command only takes positive integers as input!
@@ -246,12 +268,14 @@ Sometimes it is useful to *see* what your vectors look like.
 an array of vectors looks like if they all begin in the origin.
 This is done using the `display()` command, which takes one parameter,
 being a list of vectors, all the same type (i.e. either Vec2d or Vec3d).
+
 ```python
->>> import vecpy as vp
->>> vec1 = vp.Vec3d(3, 1, 2)
->>> vec2 = vp.Vec3d(2, 3, 0)
->>> vec3 = vp.Vec3d(1, 0, 1)
->>> vp.display([vec1, vec2, vec3])
+>> >
+from src import vecpy as vp
+>> > vec1 = vp.Vec3d(3, 1, 2)
+>> > vec2 = vp.Vec3d(2, 3, 0)
+>> > vec3 = vp.Vec3d(1, 0, 1)
+>> > vp.display([vec1, vec2, vec3])
 ```
 Output:
 

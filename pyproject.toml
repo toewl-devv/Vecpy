@@ -1,0 +1,10 @@
+[project]
+name = "vecpy-cfm"
+version = "0.1.2"
+description = "Numerical vector calculations"
+authors = [{name="Tal, Chris, Ed, Ishay"}]
+dependencies = []
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
