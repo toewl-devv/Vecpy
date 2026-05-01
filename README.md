@@ -252,7 +252,7 @@ being a list of vectors, all the same type (i.e. either Vec2d or Vec3d).
 ```
 Output:
 
-<img src="../img.png" alt="drawing" width="500"/>
+<img src="img.png" alt="drawing" width="500"/>
 
 > The ``display()`` command used ``matplotlib`` for its functionality.
 > For more info on using this package to display vectors,
