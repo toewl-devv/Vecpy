@@ -254,12 +254,12 @@ Vec3d(-40.0, 16.0, 90.0)
 Given two vectors ``v1`` and ``v2`` (can be either 3-D or 2-D, but both must be of the same type!)
 there are several operation which involve the two vectors.
 
-| Operation                     | Code                  | Output                                                                                                                                            |
-|-------------------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| Projection                    | ``vp.proj(v1, v2)``   | Returns $\operatorname{proj}_a b = \frac{a \cdot b}{\|a\|^2}a$ with $a$ = ``v1``and $b$ = ``v2``. <br/>i.e. the projection of ``v2`` onto ``v1``. |
-| Rejection                     | ``vp.reject(v1, v2)`` | Returns $\operatorname{rej}_a b = a - \operatorname{proj}_a b$ with $a$ = ``v1``and $b$ = ``v2``. <br/>i.e. the rejection of ``v2`` from ``v1``.  |
-| Angle between Vectors         | ``vp.angle(v1, v2)``  | Returns the angle between ``v1`` and ``v2`` in radians.                                                                                           |
-| Checking for Perpendicularity | ``vp.isperp(v1, v2)`` | Returns a `Boolean` representing whether the two vectors are perpendicular (`True`) or not (`False`).                                             |
+| Operation                     | Code                  | Output                                                                                                                                    |
+|-------------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| Projection                    | ``vp.proj(v1, v2)``   | Returns $\text{proj}_a b = \frac{a \cdot b}{\|a\|^2}a$ with $a$ = ``v1``and $b$ = ``v2``. <br/>i.e. the projection of ``v2`` onto ``v1``. |
+| Rejection                     | ``vp.reject(v1, v2)`` | Returns $\text{rej}_a b = a - \text{proj}_a b$ with $a$ = ``v1``and $b$ = ``v2``. <br/>i.e. the rejection of ``v2`` from ``v1``.          |
+| Angle between Vectors         | ``vp.angle(v1, v2)``  | Returns the angle between ``v1`` and ``v2`` in radians.                                                                                   |
+| Checking for Perpendicularity | ``vp.isperp(v1, v2)`` | Returns a `Boolean` representing whether the two vectors are perpendicular (`True`) or not (`False`).                                     |
 
 
 ## Visual Representations of Vectors
