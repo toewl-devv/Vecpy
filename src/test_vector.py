@@ -1,14 +1,20 @@
-from src.vecpy import *
+from vecpy import *
 
 # Vec3d TESTS:
 # ------------
 vector1 = Vec3d(1.85, 2, 3)
 vector2 = Vec3d(-1, 0, 4.2)
 
-assert vector1 + vector2 == Vec3d(0.85, 2, 7.2)
-assert vector1 - vector2 == Vec3d(2.85, 2, -1.2)
-assert vector1 * vector2 == -1.85 + 0 + 3*4.2
-assert Vec3d(1, 0, 0) * Vec3d(0, 1, 0) == 0
+def test_addition_of_3d_vectors():
+    assert vector1 + vector2 == Vec3d(0.85, 2, 7.2)
+
+def test_subtraction_of_3d_vectors():
+    assert vector1 - vector2 == Vec3d(2.85, 2, -1.2)
+
+def test_dot_product_of_3d_vectors():
+    assert vector1 * vector2 == -1.85 + 0 + 3*4.2
+    assert Vec3d(1, 0, 0) * Vec3d(0, 1, 0) == 0
+
 assert Vec3d(1, 0, 0) @ Vec3d(0, 1, 0) == Vec3d(0, 0, 1)
 assert abs(vector1) == (1.85**2 + 2**2 + 3**2)**0.5
 assert 2 * vector1 == Vec3d(3.7, 4, 6)
@@ -71,5 +77,3 @@ assert abs(abs(orthog_basis.v3) - 1) < 1e-6
 assert f_vector.normalise() == orthog_basis.v3
 
 print("All tests passed.")
-
-print(abs(Vec2d(1,1)))
